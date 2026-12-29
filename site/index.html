@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EightOrTen: one IP address, read by 19 programs</title>
+<meta name="description" content="010.0.0.1 is 8.0.0.1 for ping and 10.0.0.1 for nginx. Type an address and see which program reads what.">
+<meta property="og:title" content="010.0.0.1 is 8.0.0.1 for ping and 10.0.0.1 for nginx.">
+<meta property="og:description" content="Type an address and see which of 19 programs reads what.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/eightorten/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/eightorten/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23b4c4ff'/%3E%3Cpath d='M2 3h5v10H2zM9 3h5v10H9z' fill='%23101540'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>010.0.0.1 is 8.0.0.1 for ping and 10.0.0.1 for nginx.</h1>
+  <p class="lead">Some programs take a leading zero as a sign for octal numbers, some skip it, and some refuse the text. If one program checks an address and another one connects to it, they may mean two different machines.</p>
+</header>
+<main>
+  <form id="ask">
+    <label for="text">An address, the way it was written</label>
+    <input id="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60">
+    <p id="more">Or try <button type="button">10.1</button> <button type="button">172.016.0.1</button> <button type="button">08.8.8.8</button> <button type="button">2130706433</button> <button type="button">1...2</button></p>
+  </form>
+  <section class="first" aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <ul id="found"></ul>
+  </section>
+  <noscript><p>This page works it out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="where">
+    <h2 id="where">When it matters</h2>
+    <ul>
+      <li><strong>A check, then a connection.</strong> The program looks whether an address is private, and hands the text to another one that reads it differently.</li>
+      <li><strong>Lists for a firewall or a web server.</strong> Somebody pads the numbers so that they stand in line: <code>192.168.010.001</code>. iptables blocks <code>192.168.8.1</code>, nginx blocks <code>192.168.10.1</code>.</li>
+      <li><strong>Short addresses.</strong> <code>10.1</code> is <code>10.0.0.1</code> for ping and <code>10.1.0.0</code> for iptables.</li>
+      <li><strong>Logs.</strong> A search for <code>10.0.0.1</code> does not find <code>010.0.0.1</code>, and nobody knows which machine was meant.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="fix">
+    <h2 id="fix">What to do</h2>
+    <ul>
+      <li><strong>Read it once, then pass on the result.</strong> Check the address that came out, and connect to that one, not to the text.</li>
+      <li><strong>Refuse everything unusual.</strong> Four numbers without leading zeros are enough. Python, Go, Rust, Ruby, PHP and <code>net.isIP</code> do that by themselves.</li>
+      <li><strong>Do not pad addresses with zeros</strong>, in no list and no table.</li>
+      <li><strong>Write addresses in the short standard form into logs</strong>, not the text that somebody sent.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>The real programs were given hundreds of thousands of random texts, and this page has to read each one the way they do. <a href="https://github.com/cagri-yalcin/eightorten#how-it-is-checked">See how it is checked</a>, or <a href="https://github.com/cagri-yalcin/eightorten">search your own files for such addresses</a>.</p>
+  </section>
+</main>
+<footer><p>EightOrTen is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page, and no address is contacted.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

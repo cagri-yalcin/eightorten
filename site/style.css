@@ -1,0 +1,29 @@
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1CD-1D4, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2C7, U+2DD, U+2F5-2F6, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E44-1E45, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB, U+20B1, U+20B3-20B4, U+20B8, U+20BD }
+@font-face { font-family: "Chivo Mono"; src: url(fonts/chivo-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root { --iris: #b4c4ff; --ink: #101540; --white: #fff }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--iris); color: var(--ink); font: 18px/1.52 "Hanken Grotesk", system-ui, sans-serif; overflow-wrap: anywhere }
+code, input { font-family: "Chivo Mono", ui-monospace, monospace } code { font-size: .88em }
+header, main, footer { max-width: 1160px; margin: 0 auto; padding: 0 32px }
+h1 { font-size: clamp(36px, 7vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 850; margin: 0; padding-top: 52px; text-wrap: balance }
+h2 { font-size: 34px; line-height: 1.12; letter-spacing: -.03em; font-weight: 800; margin: 0 0 14px; text-wrap: balance }
+p { max-width: 68ch; margin: 0 0 14px } strong { font-weight: 750 }
+.lead { font-size: 20px; max-width: 64ch; margin: 24px 0 0 }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+
+form { margin-top: 42px } label { display: block; font-weight: 700; margin-bottom: 6px }
+input { width: 100%; height: 96px; border: 0; border-radius: 0; background: var(--white); color: var(--ink); font-size: 46px; font-weight: 600; letter-spacing: -.03em; padding: 0 24px }
+#more { margin: 12px 0 0; max-width: none } button { font: 500 16px "Chivo Mono", monospace; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 0; padding: 5px 11px; margin: 4px 4px 4px 0; cursor: pointer } button:hover { background: var(--ink); color: var(--white) }
+
+section { margin-top: 66px } .first { margin-top: 48px } .first h2 { font-size: 46px }
+#found { list-style: none; padding: 0; margin: 22px 0 0 } #found > li { display: grid; grid-template-columns: 5fr 6fr; gap: 28px; padding: 24px; background: var(--ink); color: var(--white); margin-bottom: 6px } #found > li:nth-child(2):not(.none) { background: #a51212 } #found > li:nth-child(3):not(.none) { background: #54398f }
+.head strong { display: block; font: 750 44px/1.05 "Chivo Mono", monospace; letter-spacing: -.055em } .head span { display: block; margin-top: 8px }
+#found ul { list-style: none; margin: 0; padding: 0; align-self: center } #found ul li { padding: 2px 0 }
+#found > .none { background: none; color: var(--ink); border: 2px solid var(--ink) } .none .head strong { font: 750 30px/1.1 "Hanken Grotesk", sans-serif; letter-spacing: -.03em }
+main > section > ul:not(#found) { padding-left: 22px; max-width: 78ch; margin: 0 } main > section > ul:not(#found) > li { margin-bottom: 9px }
+footer { padding-top: 60px; padding-bottom: 44px; font-size: 16px } footer p { max-width: none }
+
+@media (max-width: 860px) { h1 { padding-top: 34px } form { margin-top: 28px } input { height: 70px; font-size: 29px; padding: 0 16px } .first h2 { font-size: 32px } #found > li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px } .head strong { font-size: 32px } }
+@media (max-width: 420px) { body { font-size: 17px } header, main, footer { padding-left: 18px; padding-right: 18px } h2 { font-size: 28px } }

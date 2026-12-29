@@ -1,0 +1,20 @@
+{
+  "name": "eightorten",
+  "version": "0.1.0",
+  "description": "One IP address, read by 19 programs: 010.0.0.1 is 8.0.0.1 for ping and 10.0.0.1 for nginx.",
+  "type": "module",
+  "bin": {
+    "eightorten": "bin/eightorten.mjs"
+  },
+  "files": [
+    "bin",
+    "site/read.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
