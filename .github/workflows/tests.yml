@@ -45,7 +45,7 @@ jobs:
           sudo mysql -uroot -proot -e "SET GLOBAL local_infile = 1"
       - name: Random texts, new ones on every push
         run: |
-          export PATH="$JAVA_HOME_21_X64/bin:$PATH" MYSQL="-uroot -proot"
+          export PATH="$JAVA_HOME_21_X64/bin:$(dirname "$(rustup which rustc)"):$PATH" MYSQL="-uroot -proot"
           sudo --preserve-env=MYSQL env "PATH=$PATH" python3 bench/real.py --texts 100000 --seed "$GITHUB_RUN_NUMBER"
 
   page:
